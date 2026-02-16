@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O.V. Vijayan Memorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=Noto+Serif+Malayalam:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --paper: #fafafa;
+  --ink: #111111;
+  --ink-80: #333333;
+  --ink-60: #555555;
+  --ink-40: #888888;
+  --ink-20: #b0b0b0;
+  --rule: #d0d0d0;
+  --rule-dark: #999999;
+  --rule-light: #e5e5e5;
+  --accent: #8b7355;
+  --max-w: 1020px;
+  --col-gap: 24px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Lora','Source Serif 4',Georgia,serif;
+  background:var(--white);
+  color:var(--ink);
+  font-size:15.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* Malayalam */
+body.ml{font-family:'Noto Serif Malayalam','Lora',serif;line-height:1.9;font-size:15px;}
+body.ml h1,body.ml h2,body.ml h3,body.ml .masthead-name,
+body.ml blockquote,body.ml .card-title,body.ml .aw-name{font-family:'Noto Serif Malayalam',serif;}
+body.ml .topline,body.ml .label,body.ml .byline,body.ml .aw-yr,
+body.ml .card-meta,body.ml .colophon-gov,body.ml .toc a{
+  font-family:'Noto Sans Malayalam',sans-serif;letter-spacing:0;text-transform:none;
+}
+body.ml h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.3;}
+body.ml .masthead-name{font-size:2rem;}
+body.ml .drop-cap::first-letter{font-family:'Noto Serif Malayalam',serif;font-size:3rem;}
+body.ml .headline-deck{font-style:normal;}
+body.ml blockquote{font-style:normal;font-size:clamp(1rem,2vw,1.25rem);line-height:1.9;}
+body.ml .card-english{font-style:normal;}
+
+/* ── Topline ── */
+.topline{
+  border-bottom:1px solid var(--rule);
+  padding:6px 0;
+  font-size:0.62rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--ink-40);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:2rem;
+}
+.topline a{color:var(--ink-40);text-decoration:none;}
+.topline a:hover{color:var(--ink);}
+
+/* ── Masthead ── */
+.masthead{
+  text-align:center;
+  padding:1.5rem 0 0.3rem;
+  border-bottom:3px double var(--ink);
+  position:relative;
+}
+.masthead-name{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;
+  font-weight:800;
+  letter-spacing:0.04em;
+  line-height:1;
+  margin-bottom:0.15rem;
+  color:var(--ink);
+}
+.masthead-sub{
+  font-family:'Lora',serif;
+  font-size:0.78rem;
+  font-style:italic;
+  color:var(--ink-60);
+  letter-spacing:0.02em;
+}
+.masthead-rule{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.5rem 0;
+  font-size:0.62rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-40);
+  border-top:1px solid var(--rule);
+  margin-top:0.5rem;
+}
+.lang-toggle{display:flex;gap:0;}
+.lang-btn{
+  font-family:'Lora',serif;font-size:0.7rem;
+  background:none;border:1px solid var(--rule);
+  padding:3px 12px;color:var(--ink-40);cursor:pointer;
+  transition:all 0.15s;
+}
+.lang-btn:first-child{border-right:none;}
+.lang-btn:hover,.lang-btn.on{background:var(--ink);color:var(--white);border-color:var(--ink);}
+
+/* ── TOC row ── */
+.toc-row{
+  display:flex;justify-content:center;gap:1.8rem;
+  padding:0.55rem 0;
+  border-bottom:1px solid var(--rule);
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+.toc-row a{color:var(--ink-60);text-decoration:none;transition:color 0.15s;}
+.toc-row a:hover{color:var(--ink);}
+
+/* ── Page ── */
+.page{max-width:var(--max-w);margin:0 auto;padding:0 1.5rem;}
+
+/* ── Headline ── */
+.headline{
+  text-align:center;
+  padding:2.5rem 0 2rem;
+  border-bottom:1px solid var(--rule);
+}
+.headline .label{
+  font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--ink-40);margin-bottom:0.8rem;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,7vw,5rem);
+  font-weight:900;
+  line-height:0.95;
+  letter-spacing:-0.02em;
+  margin-bottom:0.35em;
+}
+.headline-deck{
+  font-family:'Lora',serif;
+  font-size:clamp(1rem,2vw,1.35rem);
+  font-style:italic;
+  font-weight:400;
+  color:var(--ink-60);
+  max-width:520px;
+  margin:0 auto 0.8rem;
+  line-height:1.45;
+}
+.headline-years{
+  font-size:0.8rem;color:var(--ink-40);letter-spacing:0.25em;
+}
+/* tiny lamp ornament */
+.ornament{
+  margin:1.2rem auto 0;
+  width:16px;height:16px;
+  color:var(--accent);opacity:0.35;
+}
+
+/* ── Sections ── */
+.section{padding:2rem 0;}
+.section+.section{border-top:1px solid var(--rule);}
+.label{
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--ink-40);margin-bottom:0.4rem;font-weight:500;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.55rem;font-weight:700;line-height:1.15;
+  margin-bottom:0.2rem;letter-spacing:-0.01em;
+}
+h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;line-height:1.25;margin-bottom:0.3rem;}
+.byline{font-size:0.7rem;color:var(--ink-40);font-style:italic;margin-bottom:1.5rem;}
+
+/* ── 3-column text (broadsheet) ── */
+.cols-3{
+  column-count:3;column-gap:var(--col-gap);
+  column-rule:1px solid var(--rule-light);
+  text-align:justify;hyphens:auto;
+}
+.cols-3 p{margin-bottom:1em;font-size:0.92rem;line-height:1.7;}
+.cols-2{
+  column-count:2;column-gap:var(--col-gap);
+  column-rule:1px solid var(--rule-light);
+  text-align:justify;hyphens:auto;
+}
+.cols-2 p{margin-bottom:1em;font-size:0.92rem;line-height:1.7;}
+
+.drop-cap::first-letter{
+  font-family:'Playfair Display',serif;
+  float:left;font-size:4.5rem;line-height:0.72;
+  padding:4px 10px 0 0;font-weight:700;color:var(--ink);
+}
+
+/* ── Inset box ── */
+.inset{
+  break-inside:avoid;
+  border:1px solid var(--rule);
+  padding:1rem 1.1rem;
+  margin:0 0 1rem;
+  font-size:0.82rem;
+  line-height:1.55;
+}
+.inset dt{
+  font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--ink-40);margin-bottom:0.1rem;
+}
+body.ml .inset dt{letter-spacing:0;text-transform:none;font-family:'Noto Sans Malayalam',sans-serif;font-size:0.65rem;}
+.inset dd{
+  font-family:'Playfair Display',serif;font-size:0.88rem;
+  color:var(--ink-80);margin-bottom:0.6rem;line-height:1.35;font-weight:500;
+}
+.inset dd:last-child{margin-bottom:0;}
+
+/* ── Pull quote ── */
+.pull-quote{
+  padding:2.2rem 0;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  text-align:center;
+  margin:0;
+}
+.pull-quote blockquote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.1rem,2.3vw,1.45rem);
+  font-style:italic;font-weight:400;
+  color:var(--ink-80);
+  max-width:600px;margin:0 auto 0.8rem;line-height:1.55;
+}
+.pull-quote cite{
+  font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--ink-40);font-style:normal;
+}
+body.ml .pull-quote cite{letter-spacing:0;text-transform:none;font-family:'Noto Sans Malayalam',sans-serif;}
+
+/* ── Timeline ── */
+.tl{
+  display:grid;grid-template-columns:60px 1fr;
+  gap:0;border-top:1px solid var(--rule);
+}
+.tl-row{
+  display:contents;
+}
+.tl-yr{
+  padding:0.7rem 0.8rem 0.7rem 0;
+  font-size:0.6rem;letter-spacing:0.12em;
+  color:var(--ink-40);font-weight:600;
+  border-bottom:1px solid var(--rule-light);
+  text-align:right;
+}
+.tl-content{
+  padding:0.7rem 0 0.7rem 1rem;
+  border-bottom:1px solid var(--rule-light);
+  border-left:1px solid var(--rule);
+}
+.tl-content h3{font-size:0.95rem;margin-bottom:0.15rem;}
+.tl-content p{font-size:0.82rem;color:var(--ink-60);line-height:1.55;}
+
+/* ── Works grid ── */
+.works-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:0;border:1px solid var(--rule);
+}
+.w-cell{
+  padding:1.2rem 1.1rem;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.w-cell:nth-child(3n){border-right:none;}
+.w-cell:nth-last-child(-n+3){border-bottom:none;}
+.w-cell.feat{
+  grid-column:span 3;
+  border-right:none;
+  display:grid;grid-template-columns:auto 1fr;gap:1.5rem;
+  align-items:start;
+}
+.feat-badge{
+  writing-mode:vertical-lr;transform:rotate(180deg);
+  font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--ink-20);padding-top:0.3rem;
+}
+.card-meta{font-size:0.52rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-40);margin-bottom:0.35rem;}
+.card-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:0.1rem;line-height:1.2;}
+.w-cell.feat .card-title{font-size:1.4rem;}
+body.ml .w-cell.feat .card-title{font-size:1.2rem;}
+.card-english{font-style:italic;font-size:0.82rem;color:var(--ink-40);margin-bottom:0.4rem;}
+.card-desc{font-size:0.82rem;color:var(--ink-60);line-height:1.6;}
+
+/* ── Awards ── */
+.aw-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;border-top:1px solid var(--rule);
+}
+.aw-row{
+  display:flex;gap:0.8rem;
+  padding:0.65rem 0;
+  border-bottom:1px solid var(--rule-light);
+  padding-right:1.5rem;
+}
+.aw-row:nth-child(odd){border-right:1px solid var(--rule-light);padding-right:1rem;margin-right:0.8rem;}
+.aw-yr{font-size:0.58rem;letter-spacing:0.1em;color:var(--ink-40);font-weight:600;min-width:34px;padding-top:0.15rem;}
+.aw-name{font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:600;line-height:1.25;}
+.aw-detail{font-size:0.75rem;color:var(--ink-40);}
+
+/* ── Cartoons ── */
+.cart-text{font-size:0.92rem;color:var(--ink-80);line-height:1.7;text-align:justify;}
+.cart-text p{margin-bottom:0.8rem;}
+.pub-inline{font-style:italic;color:var(--ink-40);font-size:0.85rem;}
+
+/* ── Visit ── */
+.visit-cols{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;border:1px solid var(--rule);
+}
+.v-cell{padding:1.2rem;border-right:1px solid var(--rule);}
+.v-cell:last-child{border-right:none;}
+.v-cell h3{font-size:0.95rem;margin-bottom:0.35rem;}
+.v-cell p{font-size:0.82rem;color:var(--ink-60);line-height:1.55;}
+.v-cell address{
+  font-style:normal;font-size:0.7rem;color:var(--ink-40);
+  margin-top:0.7rem;padding-top:0.7rem;
+  border-top:1px solid var(--rule-light);line-height:1.6;
+}
+
+/* ── Colophon ── */
+.colophon{
+  border-top:3px double var(--ink);
+  margin-top:1rem;
+  padding:2rem 0 1.5rem;
+  text-align:center;
+}
+.colophon-title{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:0.3rem;}
+.colophon p{font-size:0.75rem;color:var(--ink-40);max-width:380px;margin:0 auto 1.2rem;line-height:1.55;}
+.colophon-links{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem;}
+.colophon-links a{font-size:0.7rem;color:var(--ink-60);text-decoration:none;}
+.colophon-links a:hover{color:var(--ink);}
+.colophon-gov{font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-20);}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .cols-3,.cols-2{column-count:1;}
+  .works-grid{grid-template-columns:1fr;}
+  .w-cell{border-right:none;}
+  .w-cell.feat{grid-column:span 1;grid-template-columns:1fr;}
+  .feat-badge{display:none;}
+  .w-cell:nth-last-child(-n+3){border-bottom:1px solid var(--rule);}
+  .w-cell:last-child{border-bottom:none;}
+  .aw-grid{grid-template-columns:1fr;}
+  .aw-row:nth-child(odd){border-right:none;margin-right:0;padding-right:0;}
+  .visit-cols{grid-template-columns:1fr;}
+  .v-cell{border-right:none;border-bottom:1px solid var(--rule);}
+  .v-cell:last-child{border-bottom:none;}
+  .toc-row{flex-wrap:wrap;gap:0.6rem 1.2rem;}
+  h1{font-size:2.8rem;}
+  .masthead-name{font-size:2rem;}
+}
+@media print{
+  .topline,.lang-toggle,.toc-row{display:none;}
+  body{background:#fff;}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- Topline -->
+<div class="topline">
+  <span data-i18n="gov">Department of Cultural Affairs · Government of Kerala</span>
+  <a href="#">kerala.gov.in</a>
+  <a href="#" data-i18n="acc">Accessibility</a>
+</div>
+
+<!-- Masthead -->
+<header class="masthead">
+  <div class="masthead-name" data-i18n="mast">O.V. Vijayan Memorial</div>
+  <div class="masthead-sub" data-i18n="mast_sub">A Government of Kerala initiative preserving the legacy of modern Malayalam literature's most transformative voice</div>
+  <div class="masthead-rule">
+    <span data-i18n="est">Thasrak, Palakkad District, Kerala</span>
+    <div class="lang-toggle">
+      <button class="lang-btn on" id="btnEn" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btnMl" onclick="setLang('ml')">മലയാളം</button>
+    </div>
+    <span>Est. by Govt. of Kerala</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc-row">
+  <a href="#life" data-i18n="n_life">Life</a>
+  <a href="#timeline" data-i18n="n_tl">Timeline</a>
+  <a href="#works" data-i18n="n_works">Works</a>
+  <a href="#cartoons" data-i18n="n_cart">Cartoons</a>
+  <a href="#awards" data-i18n="n_aw">Honours</a>
+  <a href="#visit" data-i18n="n_visit">Visit</a>
+</nav>
+
+<!-- Headline -->
+<div class="headline">
+  <div class="label" data-i18n="hl">Novelist · Cartoonist · 1930–2005</div>
+  <h1 data-i18n="h1" data-html>O.V. Vijayan</h1>
+  <div class="headline-deck" data-i18n="hdeck">The visionary who divided Malayalam literature into before and after</div>
+  <div class="headline-years">1930 — 2005</div>
+  <svg class="ornament" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="20" rx="5" ry="1.5"/><path d="M9.5 20 L10.5 13 Q12 9 13.5 13 L14.5 20"/><circle cx="12" cy="7" r="1.5"/><line x1="12" y1="5.5" x2="12" y2="3.5"/></svg>
+</div>
+
+<!-- Biography -->
+<div class="section" id="life">
+  <div class="label" data-i18n="bl">Biography</div>
+  <h2 data-i18n="bh">A Life Between Ink & Ideas</h2>
+  <div class="byline" data-i18n="by">Novelist. Cartoonist. Dissident. Visionary. — Palakkad to Delhi, revolution to transcendence.</div>
+
+  <div class="cols-3">
+    <div class="inset">
+      <dt data-i18n="fl_name">Full Name</dt><dd data-i18n="fv_name">Ottupulackal Velukkuty Vijayan</dd>
+      <dt data-i18n="fl_born">Born</dt><dd data-i18n="fv_born">2 July 1930, Palakkad</dd>
+      <dt data-i18n="fl_edu">Education</dt><dd data-i18n="fv_edu">MA English, Presidency College, Madras</dd>
+      <dt data-i18n="fl_fam">Family</dt><dd data-i18n="fv_fam">Wife Theresa Gabriel; son Madhu</dd>
+      <dt data-i18n="fl_out">Output</dt><dd data-i18n="fv_out">6 novels · 12 story collections · 8 essay volumes</dd>
+    </div>
+    <p class="drop-cap" data-i18n="p1">Born premature in the seventh month at Vilayanchathanoor village in Palakkad, the sickly child who spent most of his early years confined to his room would grow to become the most transformative voice in modern Malayalam literature. Largely homeschooled, O.V. Vijayan didn't begin formal schooling until age twelve, joining directly into sixth grade at Raja's High School, Kottakkal.</p>
+    <p data-i18n="p2">After graduating from Victoria College, Palakkad and earning a master's degree in English literature from Presidency College, Madras, he began as a college lecturer. But the pull of a larger canvas proved irresistible. In 1958, he left Kerala for Delhi, joining the legendary Shankar's Weekly as a cartoonist and political satirist — beginning a dual career that would see philosophy and politics merge in his cartoons, while revolution and spirituality coalesced in his writings.</p>
+    <p data-i18n="p3">His ideological journey — from committed communist to anarchist to spiritual seeker — mirrored the trajectory of post-independence India itself. Yet through every transformation, one thing remained constant: his fierce, unrelenting distrust of state power. He was, as critics have noted, a perpetual dissident whose dissidence ran deep into his language and creative personality.</p>
+  </div>
+</div>
+
+<!-- Pull Quote -->
+<div class="pull-quote">
+  <blockquote data-i18n="qt">"The language of Khasak is a bold mixture of the tones and textures of the dialects of rural Kerala blended with a share of highly allusive vocabulary of Dravidian and Sanskrit origin. A new language is also a new way of looking at reality."</blockquote>
+  <cite data-i18n="qa">P.P. Raveendran</cite>
+</div>
+
+<!-- Timeline -->
+<div class="section" id="timeline">
+  <div class="label" data-i18n="tll">Chronology</div>
+  <h2 data-i18n="tlt">Milestones</h2>
+  <div class="byline" data-i18n="tls">Seven decades of creation, dissent, and transformation.</div>
+  <div class="tl">
+    <div class="tl-row"><div class="tl-yr">1930</div><div class="tl-content"><h3 data-i18n="t30h">Born in Vilayanchathanoor</h3><p data-i18n="t30p">Born premature in Palakkad. Father was an officer in the Malabar Special Police.</p></div></div>
+    <div class="tl-row"><div class="tl-yr">1953</div><div class="tl-content"><h3 data-i18n="t53h">First Short Story</h3><p data-i18n="t53p">"Tell Father Gonsalves" — the beginning of a half-century literary career.</p></div></div>
+    <div class="tl-row"><div class="tl-yr">1958</div><div class="tl-content"><h3 data-i18n="t58h">Moves to Delhi</h3><p data-i18n="t58p">Joins Shankar's Weekly as cartoonist and political satirist.</p></div></div>
+    <div class="tl-row"><div class="tl-yr">1969</div><div class="tl-content"><h3 data-i18n="t69h">Khasakkinte Itihasam</h3><p data-i18n="t69p">Twelve years of writing and rewriting culminate in a masterpiece that divides Malayalam fiction into pre-Khasak and post-Khasak eras.</p></div></div>
+    <div class="tl-row"><div class="tl-yr">1985</div><div class="tl-content"><h3 data-i18n="t85h">Dharmapuranam</h3><p data-i18n="t85p">Political satire that brings him to the English-reading world.</p></div></div>
+    <div class="tl-row"><div class="tl-yr">1990</div><div class="tl-content"><h3 data-i18n="t90h">Sahitya Akademi Award</h3><p data-i18n="t90p">Gurusagaram wins the national literary award, followed by the Kerala Sahitya Akademi Award and Vayalar Award.</p></div></div>
+    <div class="tl-row"><div class="tl-yr">2003</div><div class="tl-content"><h3 data-i18n="t03h">Padma Bhushan</h3><p data-i18n="t03p">India's third-highest civilian honour for his contribution to literature.</p></div></div>
+    <div class="tl-row"><div class="tl-yr">2005</div><div class="tl-content"><h3 data-i18n="t05h">Passing</h3><p data-i18n="t05p">After twenty years with Parkinson's disease, passes away in Hyderabad. Cremated with full state honours.</p></div></div>
+  </div>
+</div>
+
+<!-- Works -->
+<div class="section" id="works">
+  <div class="label" data-i18n="wl">Literary Works</div>
+  <h2 data-i18n="wt">The Novels</h2>
+  <div class="byline" data-i18n="wsub">Six novels — from existential inquiry through political dissent to spiritual transcendence.</div>
+  <div class="works-grid">
+    <div class="w-cell feat">
+      <div class="feat-badge">Masterpiece</div>
+      <div>
+        <div class="card-meta" data-i18n="w1y">Novel · 1969</div>
+        <div class="card-title">Khasakkinte Itihasam</div>
+        <div class="card-english">The Legends of Khasak</div>
+        <p class="card-desc" data-i18n="w1d">His magnum opus — twelve years in the making. The story of Ravi, a physics postgraduate who becomes a village teacher in fictional Khasak, grappling with existential crisis. Introduced magical realism to Malayalam, drew comparisons to García Márquez, and permanently altered the course of the language's literature. Serialized in Mathrubhumi Weekly before its landmark book publication.</p>
+      </div>
+    </div>
+    <div class="w-cell">
+      <div class="card-meta" data-i18n="w2y">Novel · 1985</div>
+      <div class="card-title">Dharmapuranam</div>
+      <div class="card-english">The Saga of Dharmapuri</div>
+      <p class="card-desc" data-i18n="w2d">Political satire about a tyrannical president and a messianic liberator. Black humour as protest.</p>
+    </div>
+    <div class="w-cell">
+      <div class="card-meta" data-i18n="w3y">Novel · 1987</div>
+      <div class="card-title">Gurusagaram</div>
+      <div class="card-english">The Infinity of Grace</div>
+      <p class="card-desc" data-i18n="w3d">Guru-disciple dynamics and Upanishadic philosophy. His most awarded work.</p>
+    </div>
+    <div class="w-cell">
+      <div class="card-meta" data-i18n="w4y">Novel · 1990</div>
+      <div class="card-title">Madhuram Gayathi</div>
+      <div class="card-english">&nbsp;</div>
+      <p class="card-desc" data-i18n="w4d">Devotional sensibility woven into allegorical narrative form.</p>
+    </div>
+    <div class="w-cell">
+      <div class="card-meta" data-i18n="w5y">Novel · 1992</div>
+      <div class="card-title" data-i18n="w5n">Pravachakante Vazhi</div>
+      <div class="card-english">The Path of the Prophet</div>
+      <p class="card-desc" data-i18n="w5d">Prophecy, ego, and transcendence through spiritual discipline.</p>
+    </div>
+    <div class="w-cell">
+      <div class="card-meta" data-i18n="w6y">Novel · 1997</div>
+      <div class="card-title" data-i18n="w6n">Thalamurakal</div>
+      <div class="card-english" data-i18n="w6e">Generations</div>
+      <p class="card-desc" data-i18n="w6d">Semi-fictional history of his feudal-landlord family across Kerala's generations.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Cartoons -->
+<div class="section" id="cartoons">
+  <div class="label" data-i18n="cl">The Cartoonist</div>
+  <h2 data-i18n="ct">Where Philosophy Met the Pen</h2>
+  <div style="height:0.8rem"></div>
+  <div class="cols-2">
+    <p class="cart-text" data-i18n="cp1">From Shankar's Weekly to The Statesman, The Hindu, and even The New York Times and the Far Eastern Economic Review — Vijayan's cartoons merged philosophy with politics, making him one of India's most incisive visual commentators of the twentieth century.</p>
+    <p class="cart-text" data-i18n="cp2">His searing commentary on Indira Gandhi's Emergency rule and her return to power in 1980 remain high points in the history of Indian political cartooning. The cartoonist's riotous sense of humour and visual imagination deeply informed his prose — binding the hedonistic and the philosophical, the satirical and the sacred.</p>
+    <p class="pub-inline">Published in: Shankar's Weekly · The Patriot · The Statesman · The Hindu · Far Eastern Economic Review · The New York Times</p>
+  </div>
+</div>
+
+<!-- Awards -->
+<div class="section" id="awards">
+  <div class="label" data-i18n="al">Honours</div>
+  <h2 data-i18n="at">Recognition</h2>
+  <div style="height:0.8rem"></div>
+  <div class="aw-grid">
+    <div class="aw-row"><div class="aw-yr">1970</div><div><div class="aw-name" data-i18n="a1h">Odakkuzhal Award</div><div class="aw-detail" data-i18n="a1p">For Khasakkinte Itihasam</div></div></div>
+    <div class="aw-row"><div class="aw-yr">1990</div><div><div class="aw-name" data-i18n="a2h">Sahitya Akademi Award</div><div class="aw-detail" data-i18n="a2p">National Academy of Letters — Gurusagaram</div></div></div>
+    <div class="aw-row"><div class="aw-yr">1990</div><div><div class="aw-name" data-i18n="a3h">Kerala Sahitya Akademi Award</div><div class="aw-detail" data-i18n="a3p">For Novel — Gurusagaram</div></div></div>
+    <div class="aw-row"><div class="aw-yr">1991</div><div><div class="aw-name" data-i18n="a4h">Vayalar Award</div><div class="aw-detail" data-i18n="a4p">For Gurusagaram</div></div></div>
+    <div class="aw-row"><div class="aw-yr">1992</div><div><div class="aw-name" data-i18n="a5h">Muttathu Varkey Award</div><div class="aw-detail" data-i18n="a5p">Inaugural recipient</div></div></div>
+    <div class="aw-row"><div class="aw-yr">2001</div><div><div class="aw-name" data-i18n="a6h">Ezhuthachan Puraskaram</div><div class="aw-detail" data-i18n="a6p">Kerala's highest literary honour</div></div></div>
+    <div class="aw-row"><div class="aw-yr">2001</div><div><div class="aw-name" data-i18n="a7h">Honorary Fellow</div><div class="aw-detail" data-i18n="a7p">Kerala Sahitya Akademi</div></div></div>
+    <div class="aw-row"><div class="aw-yr">2003</div><div><div class="aw-name">Padma Bhushan</div><div class="aw-detail" data-i18n="a8p">Govt. of India — third highest civilian honour</div></div></div>
+  </div>
+</div>
+
+<!-- Visit -->
+<div class="section" id="visit">
+  <div class="label" data-i18n="vl">Visit</div>
+  <h2 data-i18n="vtt">The Memorial at Thasrak</h2>
+  <div style="height:0.8rem"></div>
+  <div class="visit-cols">
+    <div class="v-cell"><h3 data-i18n="v1h">O.V. Vijayan Memorial</h3><p data-i18n="v1p">Constructed by the Government of Kerala at Thasrak — the village that inspired the fictional Khasak.</p><address data-i18n="v1a" data-html>Thasrak, nr. Thiruvilwamala<br>Palakkad District, Kerala<br>PIN 680 588</address></div>
+    <div class="v-cell"><h3 data-i18n="v2h">Literary Archive</h3><p data-i18n="v2p">Manuscripts, first editions, personal letters, photographs, and original cartoon artwork.</p><address data-i18n="v2a" data-html>Tue–Sun, 10 AM – 5 PM<br>Closed on public holidays<br>Entry by registration</address></div>
+    <div class="v-cell"><h3 data-i18n="v3h">Cartoon Gallery</h3><p data-i18n="v3p">Permanent exhibition spanning four decades of editorial cartooning.</p><address data-i18n="v3a" data-html>Within Memorial complex<br>Guided tours available<br>Group bookings: contact office</address></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="colophon">
+  <div class="colophon-title" data-i18n="fb">O.V. Vijayan Memorial</div>
+  <p data-i18n="fd">An initiative of the Department of Cultural Affairs, Government of Kerala.</p>
+  <nav class="colophon-links">
+    <a href="#" data-i18n="feb">Biography</a><a href="#" data-i18n="febi">Bibliography</a><a href="#" data-i18n="fec">Cartoon Archive</a><a href="#" data-i18n="frr">Research</a><a href="#" data-i18n="frd">Digital Library</a><a href="#" data-i18n="fvc">Contact</a>
+  </nav>
+  <div class="colophon-gov" data-i18n="fc">© 2026 Department of Cultural Affairs, Government of Kerala. All rights reserved.</div>
+</div>
+
+</div><!-- .page -->
+
+<script>
+const ML={
+  gov:"സാംസ്കാരിക വകുപ്പ് · കേരള സർക്കാർ",acc:"പ്രവേശനക്ഷമത",
+  mast:"ഒ.വി. വിജയൻ സ്മാരകം",mast_sub:"ആധുനിക മലയാള സാഹിത്യത്തിലെ ഏറ്റവും പരിവർത്തനാത്മകമായ ശബ്ദത്തിന്റെ പൈതൃകം സംരക്ഷിക്കുന്ന കേരള സർക്കാർ സംരംഭം",
+  est:"തസ്രക്ക്, പാലക്കാട് ജില്ല, കേരളം",
+  n_life:"ജീവിതം",n_tl:"കാലരേഖ",n_works:"കൃതികൾ",n_cart:"കാർട്ടൂണുകൾ",n_aw:"ബഹുമതികൾ",n_visit:"സന്ദർശനം",
+  hl:"നോവലിസ്റ്റ് · കാർട്ടൂണിസ്റ്റ് · 1930–2005",
+  h1:"ഒ.വി. വിജയൻ",
+  hdeck:"മലയാള സാഹിത്യത്തെ 'മുമ്പ്' എന്നും 'ശേഷം' എന്നും വിഭജിച്ച ദാർശനികൻ",
+  bl:"ജീവചരിത്രം",bh:"മഷിയും ആശയങ്ങളും ഇടകലർന്ന ജീവിതം",
+  by:"നോവലിസ്റ്റ്. കാർട്ടൂണിസ്റ്റ്. വിമതൻ. ദാർശനികൻ. — പാലക്കാട് മുതൽ ഡൽഹി വരെ, വിപ്ലവം മുതൽ അതിക്രമണം വരെ.",
+  fl_name:"മുഴുവൻ പേര്",fv_name:"ഒറ്റുപുലയ്ക്കൽ വേലുക്കുട്ടി വിജയൻ",
+  fl_born:"ജനനം",fv_born:"1930 ജൂലൈ 2, പാലക്കാട്",
+  fl_edu:"വിദ്യാഭ്യാസം",fv_edu:"ഇംഗ്ലീഷ് MA, പ്രസിഡൻസി കോളേജ്, മദ്രാസ്",
+  fl_fam:"കുടുംബം",fv_fam:"ഭാര്യ തെരേസ ഗബ്രിയേൽ; മകൻ മധു",
+  fl_out:"സാഹിത്യ സംഭാവനകൾ",fv_out:"6 നോവലുകൾ · 12 കഥാസമാഹാരങ്ങൾ · 8 ലേഖനസമാഹാരങ്ങൾ",
+  p1:"പാലക്കാട് ജില്ലയിലെ വിളയൻചാത്തനൂർ ഗ്രാമത്തിൽ ഏഴാം മാസത്തിൽ അകാലജനനം. ബാല്യകാലത്തിന്റെ ഏറിയ പങ്കും മുറിയിൽ ഒതുങ്ങിക്കഴിഞ്ഞ രോഗിയായ ആ കുട്ടി ആധുനിക മലയാള സാഹിത്യത്തിലെ ഏറ്റവും പരിവർത്തനാത്മകമായ ശബ്ദമായി വളരും. ഏറെയും വീട്ടിൽ പഠിച്ച വിജയൻ പന്ത്രണ്ടാം വയസ്സിൽ കൊട്ടയ്ക്കൽ രാജാസ് ഹൈസ്കൂളിൽ ആറാം ക്ലാസിൽ നേരിട്ട് ചേർന്നു.",
+  p2:"പാലക്കാട് വിക്ടോറിയ കോളേജിൽ നിന്ന് ബിരുദവും മദ്രാസ് പ്രസിഡൻസി കോളേജിൽ നിന്ന് ഇംഗ്ലീഷ് സാഹിത്യത്തിൽ ബിരുദാനന്തര ബിരുദവും നേടിയ ശേഷം അദ്ദേഹം കോളേജ് അധ്യാപകനായി. 1958-ൽ കേരളം വിട്ട് ഡൽഹിയിലേക്ക് പോയ അദ്ദേഹം ഷങ്കേഴ്സ് വീക്ക്‌ലിയിൽ കാർട്ടൂണിസ്റ്റായും രാഷ്ട്രീയ ആക്ഷേപഹാസ്യകാരനായും ചേർന്നു.",
+  p3:"പ്രതിബദ്ധ കമ്യൂണിസ്റ്റിൽ നിന്ന് അരാജകവാദിയിലേക്കും ആത്മീയ അന്വേഷകനിലേക്കുമുള്ള അദ്ദേഹത്തിന്റെ ആശയപരമായ യാത്ര സ്വതന്ത്ര ഇന്ത്യയുടെ ഗതിവിഗതികളെ പ്രതിഫലിപ്പിച്ചു. എല്ലാ പരിവർത്തനങ്ങളിലൂടെയും സ്ഥിരമായി നിലനിന്നത്: ഭരണകൂട അധികാരത്തോടുള്ള ഉഗ്രമായ അവിശ്വാസം.",
+  qt:"\"ഖസാക്കിന്റെ ഭാഷ ഗ്രാമീണ കേരളത്തിന്റെ ഭാഷാഭേദങ്ങളുടെ സ്വരങ്ങളും ഘടനകളും ദ്രാവിഡ-സംസ്കൃത വംശജമായ പ്രതീകാത്മക പദസമ്പത്തും ചേർന്ന ധീരമായ മിശ്രണമാണ്. ഒരു പുതിയ ഭാഷ യാഥാർഥ്യത്തെ നോക്കിക്കാണാനുള്ള പുതിയ വഴി കൂടിയാണ്.\"",
+  qa:"പി.പി. രവീന്ദ്രൻ",
+  tll:"കാലക്രമം",tlt:"നാഴികക്കല്ലുകൾ",tls:"സൃഷ്ടിയുടെയും വിമതത്വത്തിന്റെയും പരിവർത്തനത്തിന്റെയും ഏഴ് ദശാബ്ദങ്ങൾ.",
+  t30h:"വിളയൻചാത്തനൂരിൽ ജനനം",t30p:"പാലക്കാട്ടിൽ ഏഴാം മാസത്തിൽ അകാലജനനം. പിതാവ് മലബാർ സ്പെഷ്യൽ പോലീസ് ഉദ്യോഗസ്ഥൻ.",
+  t53h:"ആദ്യ ചെറുകഥ",t53p:"\"ടെൽ ഫാദർ ഗോൺസാൽവസ്\" — അര നൂറ്റാണ്ട് നീണ്ട സാഹിത്യ ജീവിതത്തിന്റെ തുടക്കം.",
+  t58h:"ഡൽഹിയിലേക്ക്",t58p:"ഷങ്കേഴ്സ് വീക്ക്‌ലിയിൽ കാർട്ടൂണിസ്റ്റായും രാഷ്ട്രീയ ആക്ഷേപഹാസ്യകാരനായും ചേരുന്നു.",
+  t69h:"ഖസാക്കിന്റെ ഇതിഹാസം",t69p:"12 വർഷത്തെ എഴുത്തിനും തിരുത്തലിനും ശേഷം — മലയാള സാഹിത്യത്തെ ഖസാക്കിനു മുമ്പും ശേഷവുമായി വിഭജിച്ചു.",
+  t85h:"ധർമ്മപുരാണം",t85p:"ഇംഗ്ലീഷ് ലോകത്തേക്ക് എത്തിച്ച രാഷ്ട്രീയ ആക്ഷേപഹാസ്യം.",
+  t90h:"സാഹിത്യ അക്കാദമി അവാർഡ്",t90p:"ഗുരുസാഗരത്തിന് ദേശീയ പുരസ്കാരം; തുടർന്ന് കേരള സാഹിത്യ അക്കാദമി അവാർഡും വയലാർ അവാർഡും.",
+  t03h:"പദ്മഭൂഷൺ",t03p:"ഇന്ത്യൻ സാഹിത്യത്തിലേക്കുള്ള അതുല്യ സംഭാവനയ്ക്ക് മൂന്നാമത്തെ ഉയർന്ന സിവിലിയൻ ബഹുമതി.",
+  t05h:"വിയോഗം",t05p:"ഇരുപത് വർഷം പാർക്കിൻസൺ രോഗത്തിനു ശേഷം ഹൈദരാബാദിൽ അന്തരിച്ചു. പൂർണ ഔദ്യോഗിക ബഹുമതികളോടെ സംസ്കരിച്ചു.",
+  wl:"സാഹിത്യ കൃതികൾ",wt:"നോവലുകൾ",wsub:"അസ്തിത്വ അന്വേഷണം മുതൽ രാഷ്ട്രീയ വിമതത്വം വഴി ആത്മീയ ഔന്നത്യം വരെ — ആറ് നോവലുകൾ.",
+  w1y:"നോവൽ · 1969",w1d:"അദ്ദേഹത്തിന്റെ മാഗ്നം ഓപ്പസ് — പന്ത്രണ്ട് വർഷം കൊണ്ട് രൂപപ്പെടുത്തിയത്. ഫിസിക്സ് ബിരുദാനന്തര ബിരുദധാരിയായ രവി ഖസാക്ക് എന്ന സാങ്കൽപ്പിക ഗ്രാമത്തിൽ അധ്യാപകനായി, അസ്തിത്വ പ്രതിസന്ധിയുമായി മല്ലിടുന്ന കഥ. മലയാളത്തിൽ മാജിക്കൽ റിയലിസം അവതരിപ്പിച്ചു. മാതൃഭൂമി വീക്ക്‌ലിയിൽ പരമ്പരയായി പ്രസിദ്ധീകരിച്ചു.",
+  w2y:"നോവൽ · 1985",w2d:"സ്വേച്ഛാധിപതിയായ പ്രസിഡന്റിനെയും വിമോചകനെയും കുറിച്ചുള്ള രാഷ്ട്രീയ ആക്ഷേപഹാസ്യം.",
+  w3y:"നോവൽ · 1987",w3d:"ഗുരു-ശിഷ്യ ബന്ധവും ഉപനിഷദ് ദർശനവും. ഏറ്റവും കൂടുതൽ പുരസ്കാരങ്ങൾ നേടിയ കൃതി.",
+  w4y:"നോവൽ · 1990",w4d:"ഭക്തിയുടെ സംവേദനക്ഷമത രൂപകാത്മക ആഖ്യാനത്തിൽ ഇഴചേർത്തു.",
+  w5y:"നോവൽ · 1992",w5n:"പ്രവാചകന്റെ വഴി",w5d:"പ്രവചനം, അഹം, ആത്മീയ അച്ചടക്കത്തിലൂടെ അതിക്രമണം.",
+  w6y:"നോവൽ · 1997",w6n:"തലമുറകൾ",w6e:"Generations",w6d:"ഫ്യൂഡൽ ജന്മി കുടുംബത്തിന്റെ അർധ-ഭാവനാത്മക ചരിത്രം.",
+  cl:"കാർട്ടൂണിസ്റ്റ്",ct:"തത്ത്വചിന്തയും തൂലികയും സന്ധിച്ചിടം",
+  cp1:"ഷങ്കേഴ്സ് വീക്ക്‌ലി മുതൽ ദ സ്റ്റേറ്റ്സ്മാൻ, ദ ഹിന്ദു, ന്യൂയോർക്ക് ടൈംസ്, ഫാർ ഈസ്റ്റേൺ ഇക്കണോമിക് റിവ്യൂ വരെ — വിജയന്റെ കാർട്ടൂണുകൾ തത്ത്വചിന്തയും രാഷ്ട്രീയവും ലയിപ്പിച്ചു.",
+  cp2:"ഇന്ദിരാ ഗാന്ധിയുടെ അടിയന്തരാവസ്ഥാ ഭരണത്തെയും 1980-ൽ അധികാരത്തിലേക്കുള്ള തിരിച്ചുവരവിനെയും കുറിച്ചുള്ള തീക്ഷ്ണമായ വിമർശനങ്ങൾ ഇന്ത്യൻ രാഷ്ട്രീയ കാർട്ടൂണിംഗിന്റെ ഉന്നത ബിന്ദുക്കളാണ്.",
+  al:"ബഹുമതികൾ",at:"അംഗീകാരങ്ങൾ",
+  a1h:"ഓടക്കുഴൽ അവാർഡ്",a1p:"ഖസാക്കിന്റെ ഇതിഹാസത്തിന്",
+  a2h:"സാഹിത്യ അക്കാദമി അവാർഡ്",a2p:"നാഷണൽ അക്കാദമി — ഗുരുസാഗരത്തിന്",
+  a3h:"കേരള സാഹിത്യ അക്കാദമി അവാർഡ്",a3p:"നോവലിന് — ഗുരുസാഗരം",
+  a4h:"വയലാർ അവാർഡ്",a4p:"ഗുരുസാഗരത്തിന്",
+  a5h:"മുട്ടത്തു വർക്കി അവാർഡ്",a5p:"ആദ്യ ജേതാവ്",
+  a6h:"എഴുത്തച്ഛൻ പുരസ്കാരം",a6p:"കേരളത്തിന്റെ പരമോന്നത സാഹിത്യ ബഹുമതി",
+  a7h:"ഓണററി ഫെല്ലോ",a7p:"കേരള സാഹിത്യ അക്കാദമി",
+  a8p:"ഇന്ത്യാ ഗവൺമെന്റ് — മൂന്നാമത്തെ ഉയർന്ന സിവിലിയൻ ബഹുമതി",
+  vl:"സന്ദർശനം",vtt:"തസ്രക്കിലെ സ്മാരകം",
+  v1h:"ഒ.വി. വിജയൻ സ്മാരകം",v1p:"കേരള സർക്കാർ തസ്രക്കിൽ നിർമ്മിച്ച സ്മാരകം — സാങ്കൽപ്പിക ഖസാക്കിന് പ്രചോദനമായ ഗ്രാമം.",
+  v1a:"തസ്രക്ക്, തിരുവില്വാമല<br>പാലക്കാട് ജില്ല, കേരളം<br>PIN 680 588",
+  v2h:"സാഹിത്യ ശേഖരം",v2p:"കൈയെഴുത്തുപ്രതികൾ, ആദ്യ പതിപ്പുകൾ, കത്തുകൾ, ഫോട്ടോകൾ, യഥാർഥ കാർട്ടൂൺ ചിത്രങ്ങൾ.",
+  v2a:"ചൊവ്വ–ഞായർ, 10 AM – 5 PM<br>പൊതു അവധികളിൽ അടച്ചിരിക്കും<br>രജിസ്ട്രേഷൻ വഴി പ്രവേശനം",
+  v3h:"കാർട്ടൂൺ ഗാലറി",v3p:"നാല് ദശാബ്ദങ്ങളിലെ എഡിറ്റോറിയൽ കാർട്ടൂണുകളുടെ സ്ഥിരം പ്രദർശനം.",
+  v3a:"സ്മാരക സമുച്ചയത്തിനുള്ളിൽ<br>ഗൈഡഡ് ടൂറുകൾ ലഭ്യം<br>ഗ്രൂപ്പ് ബുക്കിംഗ്: ഓഫീസുമായി ബന്ധപ്പെടുക",
+  fb:"ഒ.വി. വിജയൻ സ്മാരകം",fd:"കേരള സർക്കാർ സാംസ്കാരിക വകുപ്പിന്റെ സംരംഭം.",
+  feb:"ജീവചരിത്രം",febi:"ഗ്രന്ഥസൂചിക",fec:"കാർട്ടൂൺ ശേഖരം",frr:"ഗവേഷണം",frd:"ഡിജിറ്റൽ ലൈബ്രറി",fvc:"ബന്ധപ്പെടുക",
+  fc:"© 2026 സാംസ്കാരിക വകുപ്പ്, കേരള സർക്കാർ. എല്ലാ അവകാശങ്ങളും സംരക്ഷിതം."
+};
+const O={};
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+  const k=el.getAttribute('data-i18n');
+  O[k]=el.hasAttribute('data-html')?el.innerHTML:el.textContent;
+});
+function setLang(l){
+  document.documentElement.lang=l;
+  document.body.classList.toggle('ml',l==='ml');
+  document.getElementById('btnEn').classList.toggle('on',l==='en');
+  document.getElementById('btnMl').classList.toggle('on',l==='ml');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n'),h=el.hasAttribute('data-html');
+    const v=l==='ml'?(ML[k]||O[k]):O[k];
+    if(h)el.innerHTML=v;else el.textContent=v;
+  });
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){const h=this.getAttribute('href');if(!h||h==='#')return;try{const t=document.querySelector(h);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}}catch(x){}});
+});
+</script>
+</body>
+</html>
